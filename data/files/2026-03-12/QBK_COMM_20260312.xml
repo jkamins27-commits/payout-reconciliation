@@ -1,0 +1,17 @@
+<statement>
+  <policy num="55090">
+    <agent code="Q7350" name="PARK A"/>
+    <date>2026-03-11</date>
+    <comm>392.00</comm>
+  </policy>
+  <policy num="55093">
+    <agent code="Q7203" name="ORTEGA L"/>
+    <date>2026-03-12</date>
+    <comm>426.00</comm>
+  </policy>
+  <policy num="55097">
+    <agent code="Q7203" name="ORTEGA L"/>
+    <date>2026-03-12</date>
+    <comm>318.00</comm>
+  </policy>
+</statement>

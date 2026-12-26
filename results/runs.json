@@ -1,0 +1,476 @@
+[
+  {
+    "date": "2026-03-09",
+    "held_before_fixes": {},
+    "held_at_5pm": {},
+    "payouts": [
+      {
+        "agent": "Ann Park",
+        "paid": "1027.40",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "276.40",
+          "Quillback Insurance": "386.00",
+          "Saltmarsh Life": "85.00",
+          "Tidewell Mutual": "280.00"
+        }
+      },
+      {
+        "agent": "Luis Ortega",
+        "paid": "1296.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Quillback Insurance": "766.00",
+          "Saltmarsh Life": "110.00",
+          "Tidewell Mutual": "420.00"
+        }
+      },
+      {
+        "agent": "Marcus Chen",
+        "paid": "192.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "192.00"
+        }
+      },
+      {
+        "agent": "Maya Chen",
+        "paid": "810.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "330.00",
+          "Saltmarsh Life": "120.00",
+          "Tidewell Mutual": "360.00"
+        }
+      }
+    ],
+    "deposits": "3325.40",
+    "disputed": "0.00",
+    "paid": "3325.40"
+  },
+  {
+    "date": "2026-03-10",
+    "held_before_fixes": {},
+    "held_at_5pm": {},
+    "payouts": [
+      {
+        "agent": "Ann Park",
+        "paid": "1074.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "305.00",
+          "Quillback Insurance": "694.00",
+          "Saltmarsh Life": "75.00"
+        }
+      },
+      {
+        "agent": "Luis Ortega",
+        "paid": "1408.80",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "410.80",
+          "Quillback Insurance": "368.00",
+          "Saltmarsh Life": "240.00",
+          "Tidewell Mutual": "390.00"
+        }
+      },
+      {
+        "agent": "Marcus Chen",
+        "paid": "310.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Tidewell Mutual": "310.00"
+        }
+      },
+      {
+        "agent": "Maya Chen",
+        "paid": "704.60",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "224.60",
+          "Saltmarsh Life": "60.00",
+          "Tidewell Mutual": "420.00"
+        }
+      }
+    ],
+    "deposits": "3497.40",
+    "disputed": "0.00",
+    "paid": "3497.40"
+  },
+  {
+    "date": "2026-03-11",
+    "held_before_fixes": {},
+    "held_at_5pm": {},
+    "payouts": [
+      {
+        "agent": "Ann Park",
+        "paid": "1516.75",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "188.75",
+          "Quillback Insurance": "788.00",
+          "Saltmarsh Life": "90.00",
+          "Tidewell Mutual": "450.00"
+        }
+      },
+      {
+        "agent": "Luis Ortega",
+        "paid": "1142.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "264.00",
+          "Quillback Insurance": "503.00",
+          "Saltmarsh Life": "105.00",
+          "Tidewell Mutual": "270.00"
+        }
+      },
+      {
+        "agent": "Marcus Chen",
+        "paid": "350.25",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "350.25"
+        }
+      },
+      {
+        "agent": "Maya Chen",
+        "paid": "410.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Saltmarsh Life": "80.00",
+          "Tidewell Mutual": "330.00"
+        }
+      }
+    ],
+    "deposits": "3419.00",
+    "disputed": "0.00",
+    "paid": "3419.00"
+  },
+  {
+    "date": "2026-03-12",
+    "held_before_fixes": {},
+    "held_at_5pm": {},
+    "payouts": [
+      {
+        "agent": "Ann Park",
+        "paid": "1232.60",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "240.60",
+          "Quillback Insurance": "392.00",
+          "Saltmarsh Life": "80.00",
+          "Tidewell Mutual": "520.00"
+        }
+      },
+      {
+        "agent": "Luis Ortega",
+        "paid": "1501.40",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "312.40",
+          "Quillback Insurance": "744.00",
+          "Saltmarsh Life": "65.00",
+          "Tidewell Mutual": "380.00"
+        }
+      },
+      {
+        "agent": "Maya Chen",
+        "paid": "659.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "299.00",
+          "Saltmarsh Life": "70.00",
+          "Tidewell Mutual": "290.00"
+        }
+      }
+    ],
+    "deposits": "3393.00",
+    "disputed": "0.00",
+    "paid": "3393.00"
+  },
+  {
+    "date": "2026-03-13",
+    "held_before_fixes": {
+      "Northcove Life": "The commission column is missing",
+      "Quillback Insurance": "Wrong or unknown agent: Q7741 on QB-55102",
+      "Tidewell Mutual": "Not a number: 360? chk w/ Deb"
+    },
+    "held_at_5pm": {},
+    "payouts": [
+      {
+        "agent": "Ann Park",
+        "paid": "1634.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "352.00",
+          "Quillback Insurance": "432.00",
+          "Saltmarsh Life": "250.00",
+          "Tidewell Mutual": "600.00"
+        }
+      },
+      {
+        "agent": "Luis Ortega",
+        "paid": "940.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "286.00",
+          "Quillback Insurance": "594.00",
+          "Saltmarsh Life": "-240.00",
+          "Tidewell Mutual": "300.00"
+        }
+      },
+      {
+        "agent": "Maya Chen",
+        "paid": "1969.30",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "611.30",
+          "Quillback Insurance": "513.00",
+          "Saltmarsh Life": "365.00",
+          "Tidewell Mutual": "480.00"
+        }
+      }
+    ],
+    "deposits": "4473.30",
+    "disputed": "70.00",
+    "paid": "4543.30"
+  },
+  {
+    "date": "2026-03-16",
+    "held_before_fixes": {},
+    "held_at_5pm": {},
+    "payouts": [
+      {
+        "agent": "Ann Park",
+        "paid": "923.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Quillback Insurance": "488.00",
+          "Saltmarsh Life": "95.00",
+          "Tidewell Mutual": "340.00"
+        }
+      },
+      {
+        "agent": "Luis Ortega",
+        "paid": "1389.20",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "307.20",
+          "Quillback Insurance": "407.00",
+          "Saltmarsh Life": "215.00",
+          "Tidewell Mutual": "460.00"
+        }
+      },
+      {
+        "agent": "Marcus Chen",
+        "paid": "258.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "258.00"
+        }
+      },
+      {
+        "agent": "Maya Chen",
+        "paid": "1259.40",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "384.40",
+          "Quillback Insurance": "365.00",
+          "Saltmarsh Life": "140.00",
+          "Tidewell Mutual": "370.00"
+        }
+      }
+    ],
+    "deposits": "3829.60",
+    "disputed": "0.00",
+    "paid": "3829.60"
+  },
+  {
+    "date": "2026-03-17",
+    "held_before_fixes": {},
+    "held_at_5pm": {},
+    "payouts": [
+      {
+        "agent": "Ann Park",
+        "paid": "1111.60",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "219.60",
+          "Quillback Insurance": "302.00",
+          "Saltmarsh Life": "180.00",
+          "Tidewell Mutual": "410.00"
+        }
+      },
+      {
+        "agent": "Luis Ortega",
+        "paid": "1099.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "273.00",
+          "Quillback Insurance": "356.00",
+          "Saltmarsh Life": "120.00",
+          "Tidewell Mutual": "350.00"
+        }
+      },
+      {
+        "agent": "Maya Chen",
+        "paid": "1066.80",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "342.80",
+          "Quillback Insurance": "449.00",
+          "Saltmarsh Life": "155.00",
+          "Tidewell Mutual": "120.00"
+        }
+      }
+    ],
+    "deposits": "3277.40",
+    "disputed": "0.00",
+    "paid": "3277.40"
+  },
+  {
+    "date": "2026-03-18",
+    "held_before_fixes": {
+      "Quillback Insurance": "Wrong or unknown agent: Q7802 on QB-55146"
+    },
+    "held_at_5pm": {},
+    "payouts": [
+      {
+        "agent": "Ann Park",
+        "paid": "915.20",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "281.20",
+          "Quillback Insurance": "524.00",
+          "Saltmarsh Life": "110.00"
+        }
+      },
+      {
+        "agent": "Luis Ortega",
+        "paid": "1307.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "369.00",
+          "Quillback Insurance": "373.00",
+          "Saltmarsh Life": "165.00",
+          "Tidewell Mutual": "400.00"
+        }
+      },
+      {
+        "agent": "Marcus Chen",
+        "paid": "440.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Tidewell Mutual": "440.00"
+        }
+      },
+      {
+        "agent": "Maya Chen",
+        "paid": "1179.40",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "236.40",
+          "Quillback Insurance": "418.00",
+          "Saltmarsh Life": "205.00",
+          "Tidewell Mutual": "320.00"
+        }
+      }
+    ],
+    "deposits": "3841.60",
+    "disputed": "0.00",
+    "paid": "3841.60"
+  },
+  {
+    "date": "2026-03-19",
+    "held_before_fixes": {},
+    "held_at_5pm": {},
+    "payouts": [
+      {
+        "agent": "Ann Park",
+        "paid": "1345.60",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "401.60",
+          "Quillback Insurance": "344.00",
+          "Saltmarsh Life": "220.00",
+          "Tidewell Mutual": "380.00"
+        }
+      },
+      {
+        "agent": "Luis Ortega",
+        "paid": "824.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Quillback Insurance": "399.00",
+          "Saltmarsh Life": "135.00",
+          "Tidewell Mutual": "290.00"
+        }
+      },
+      {
+        "agent": "Marcus Chen",
+        "paid": "314.00",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "314.00"
+        }
+      },
+      {
+        "agent": "Maya Chen",
+        "paid": "1376.80",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "269.80",
+          "Quillback Insurance": "462.00",
+          "Saltmarsh Life": "175.00",
+          "Tidewell Mutual": "470.00"
+        }
+      }
+    ],
+    "deposits": "3860.40",
+    "disputed": "0.00",
+    "paid": "3860.40"
+  },
+  {
+    "date": "2026-03-20",
+    "held_before_fixes": {},
+    "held_at_5pm": {},
+    "payouts": [
+      {
+        "agent": "Ann Park",
+        "paid": "1404.60",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "333.60",
+          "Quillback Insurance": "496.00",
+          "Saltmarsh Life": "145.00",
+          "Tidewell Mutual": "430.00"
+        }
+      },
+      {
+        "agent": "Luis Ortega",
+        "paid": "1142.40",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "297.40",
+          "Quillback Insurance": "435.00",
+          "Saltmarsh Life": "100.00",
+          "Tidewell Mutual": "310.00"
+        }
+      },
+      {
+        "agent": "Maya Chen",
+        "paid": "1291.20",
+        "owed": "0.00",
+        "by_carrier": {
+          "Northcove Life": "370.20",
+          "Quillback Insurance": "381.00",
+          "Saltmarsh Life": "190.00",
+          "Tidewell Mutual": "350.00"
+        }
+      }
+    ],
+    "deposits": "3838.20",
+    "disputed": "0.00",
+    "paid": "3838.20"
+  }
+]

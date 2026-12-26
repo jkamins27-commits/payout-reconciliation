@@ -1,0 +1,110 @@
+models:
+  - name: int_commissions
+    description: Every payment from all four carriers in the same columns. One row per payment.
+    columns:
+      - name: commission_id
+        description: Identifies one payment. It has to stay the same each time the project runs.
+        data_tests: [unique, not_null]
+  - name: int_clawbacks
+    description: One row per clawback, split into what the agent returns and what is disputed with the carrier.
+    columns:
+      - name: paid_before
+        description: What the agent still holds from this policy just before this clawback.
+      - name: agent_share
+        description: What the agent returns, as a negative number. Never more than paid_before.
+      - name: disputed
+        description: The rest of the clawback, as a negative number. Zero when the agent covers all of it.
+  - name: carrier_checks
+    description: One row per check, per carrier, per day. A failed check holds that carrier only.
+  - name: releases
+    description: The day each carrier's file was allowed to pay. Rows are added and never changed.
+  - name: payout_lines
+    description: One row per released payment, so any payout can be traced to a line in a file.
+  - name: payouts
+    description: One row per agent per day, with what they were paid and anything they owe.
+
+unit_tests:
+  - name: commissions_keep_every_payment
+    description: Two real payments can share a policy, an agent, a day and an amount. Both stay.
+    model: int_commissions
+    given:
+      - input: ref('stg_northcove')
+        rows:
+          - {carrier: northcove, file_date: 2026-03-12, row_number: 2, policy_id: NC-1, agent_id: 1041, paid_on: 2026-03-12, commission: 10.00}
+          - {carrier: northcove, file_date: 2026-03-13, row_number: 2, policy_id: NC-1, agent_id: 1041, paid_on: 2026-03-12, commission: 10.00}
+      - input: ref('stg_tidewell')
+        rows:
+          - {carrier: tidewell, file_date: 2026-03-13, row_number: 2, policy_id: TW-1, agent_id: 1057, paid_on: 2026-03-13, commission: null}
+      - input: ref('stg_quillback')
+        rows:
+          - {carrier: quillback, file_date: 2026-03-13, row_number: 2, policy_id: QB-1, agent_id: null, paid_on: 2026-03-13, commission: 30.00}
+      - input: ref('stg_saltmarsh')
+        rows:
+          - {carrier: saltmarsh, file_date: 2026-03-13, row_number: 4, policy_id: SM-1, agent_id: 1063, paid_on: 2026-03-13, commission: 125.00}
+          - {carrier: saltmarsh, file_date: 2026-03-13, row_number: 5, policy_id: SM-1, agent_id: 1063, paid_on: 2026-03-13, commission: 125.00}
+    expect:
+      rows:
+        - {carrier: northcove, file_date: 2026-03-12, row_number: 2, policy_id: NC-1, agent_id: 1041, paid_on: 2026-03-12, commission: 10.00}
+        - {carrier: northcove, file_date: 2026-03-13, row_number: 2, policy_id: NC-1, agent_id: 1041, paid_on: 2026-03-12, commission: 10.00}
+        - {carrier: tidewell, file_date: 2026-03-13, row_number: 2, policy_id: TW-1, agent_id: 1057, paid_on: 2026-03-13, commission: null}
+        - {carrier: quillback, file_date: 2026-03-13, row_number: 2, policy_id: QB-1, agent_id: null, paid_on: 2026-03-13, commission: 30.00}
+        - {carrier: saltmarsh, file_date: 2026-03-13, row_number: 4, policy_id: SM-1, agent_id: 1063, paid_on: 2026-03-13, commission: 125.00}
+        - {carrier: saltmarsh, file_date: 2026-03-13, row_number: 5, policy_id: SM-1, agent_id: 1063, paid_on: 2026-03-13, commission: 125.00}
+
+  - name: clawback_within_what_was_paid
+    description: The agent covers all of it, so nothing is disputed.
+    model: int_clawbacks
+    given:
+      - input: ref('int_commissions')
+        rows:
+          - {commission_id: a1, file_date: 2026-03-10, row_number: 1, policy_id: A, commission: 420.00}
+          - {commission_id: a2, file_date: 2026-03-17, row_number: 1, policy_id: A, commission: -420.00}
+    expect:
+      rows:
+        - {commission_id: a2, policy_id: A, clawed_back: -420.00, paid_before: 420.00, agent_share: -420.00, disputed: 0.00}
+
+  - name: clawback_larger_than_what_was_paid
+    description: The agent returns what the policy paid. The rest is disputed. Payments on other policies don't count.
+    model: int_clawbacks
+    given:
+      - input: ref('int_commissions')
+        rows:
+          - {commission_id: b1, file_date: 2026-03-10, row_number: 1, policy_id: B, commission: 240.00}
+          - {commission_id: b2, file_date: 2026-03-13, row_number: 2, policy_id: B, commission: -310.00}
+          - {commission_id: c1, file_date: 2026-03-11, row_number: 1, policy_id: C, commission: 900.00}
+          - {commission_id: d1, file_date: 2026-03-13, row_number: 3, policy_id: D, commission: -50.00}
+    expect:
+      rows:
+        - {commission_id: b2, policy_id: B, clawed_back: -310.00, paid_before: 240.00, agent_share: -240.00, disputed: -70.00}
+        - {commission_id: d1, policy_id: D, clawed_back: -50.00, paid_before: 0.00, agent_share: 0.00, disputed: -50.00}
+
+  - name: second_clawback_on_the_same_policy
+    description: The second clawback starts from what the first one left.
+    model: int_clawbacks
+    given:
+      - input: ref('int_commissions')
+        rows:
+          - {commission_id: e1, file_date: 2026-03-10, row_number: 1, policy_id: E, commission: 100.00}
+          - {commission_id: e2, file_date: 2026-03-11, row_number: 1, policy_id: E, commission: -80.00}
+          - {commission_id: e3, file_date: 2026-03-11, row_number: 2, policy_id: E, commission: -50.00}
+    expect:
+      rows:
+        - {commission_id: e2, policy_id: E, clawed_back: -80.00, paid_before: 100.00, agent_share: -80.00, disputed: 0.00}
+        - {commission_id: e3, policy_id: E, clawed_back: -50.00, paid_before: 20.00, agent_share: -20.00, disputed: -30.00}
+
+  - name: new_payment_after_a_disputed_clawback
+    description: >
+      The hard one. After the first clawback the agent holds nothing, not minus 50.
+      The disputed 50 is the carrier's problem, so the new 60 belongs to the agent in full.
+    model: int_clawbacks
+    given:
+      - input: ref('int_commissions')
+        rows:
+          - {commission_id: f1, file_date: 2026-03-10, row_number: 1, policy_id: F, commission: 100.00}
+          - {commission_id: f2, file_date: 2026-03-11, row_number: 1, policy_id: F, commission: -150.00}
+          - {commission_id: f3, file_date: 2026-03-12, row_number: 1, policy_id: F, commission: 60.00}
+          - {commission_id: f4, file_date: 2026-03-13, row_number: 1, policy_id: F, commission: -60.00}
+    expect:
+      rows:
+        - {commission_id: f2, policy_id: F, clawed_back: -150.00, paid_before: 100.00, agent_share: -100.00, disputed: -50.00}
+        - {commission_id: f4, policy_id: F, clawed_back: -60.00, paid_before: 60.00, agent_share: -60.00, disputed: 0.00}

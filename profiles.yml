@@ -1,0 +1,7 @@
+payout_reconciliation:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('PAYOUTS_DB', 'payouts.duckdb') }}"
+      threads: 1

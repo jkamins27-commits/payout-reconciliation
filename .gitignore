@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+target/
+logs/
+dbt_packages/
+*.duckdb
+*.duckdb.wal
+.user.yml
+.DS_Store
+.env
+# Private working notes
+AGENTS.md

@@ -1,0 +1,36 @@
+models:
+  - name: stg_northcove
+    description: One row per Northcove payment line, with clean names, dates and numbers.
+  - name: stg_tidewell
+    description: One row per Tidewell payment line. A typed note stays blank until Tidewell confirms the amount.
+  - name: stg_saltmarsh
+    description: One row per Saltmarsh payment line, without the balance and subtotal lines.
+  - name: stg_quillback
+    description: One row per Quillback payment line, with Quillback's agent code matched to your agent_id.
+    columns:
+      - name: agent_sent
+        description: The agent code exactly as Quillback sent it.
+      - name: agent_id
+        description: Your ID for the agent. Null when nobody has saved the code yet.
+
+unit_tests:
+  - name: quillback_matches_codes_to_agents
+    description: Match on the saved code. Never guess from the name, never lose a line and never repeat one.
+    model: stg_quillback
+    given:
+      - input: source('files', 'raw_quillback')
+        format: sql
+        rows: |
+          select date '2026-03-18' as file_date, 'a.xml' as file_name, 1 as row_number, '{"num": "1", "code": "Q1", "name": "PARK A", "date": "2026-03-17", "comm": "100.00"}'::json as line
+          union all select date '2026-03-18', 'a.xml', 2, '{"num": "2", "code": "Q2", "name": "PARK A", "date": "2026-03-18", "comm": "50.25"}'::json
+          union all select date '2026-03-18', 'a.xml', 3, '{"num": "3", "code": "Q9", "name": "CHEN M", "date": "2026-03-18", "comm": "75.00"}'::json
+      - input: ref('known_agent_codes')
+        rows:
+          - {carrier: quillback, agent_code: Q1, agent_id: 1063}
+          - {carrier: quillback, agent_code: Q2, agent_id: 1063}  # one agent can have two codes
+          - {carrier: tidewell, agent_code: Q1, agent_id: 1088}   # another carrier can use the same code
+    expect:
+      rows:
+        - {carrier: quillback, file_date: 2026-03-18, row_number: 1, policy_id: QB-1, agent_sent: Q1, agent_id: 1063, paid_on: 2026-03-17, commission_text: "100.00", commission: 100.00}
+        - {carrier: quillback, file_date: 2026-03-18, row_number: 2, policy_id: QB-2, agent_sent: Q2, agent_id: 1063, paid_on: 2026-03-18, commission_text: "50.25", commission: 50.25}
+        - {carrier: quillback, file_date: 2026-03-18, row_number: 3, policy_id: QB-3, agent_sent: Q9, agent_id: null, paid_on: 2026-03-18, commission_text: "75.00", commission: 75.00}

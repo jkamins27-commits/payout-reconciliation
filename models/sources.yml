@@ -1,0 +1,9 @@
+sources:
+  - name: files
+    description: One line per row of a carrier file, exactly as sent. Written by pipeline/load.py.
+    schema: main
+    tables:
+      - name: raw_northcove
+      - name: raw_tidewell
+      - name: raw_quillback
+      - name: raw_saltmarsh

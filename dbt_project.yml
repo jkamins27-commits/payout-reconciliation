@@ -1,0 +1,33 @@
+name: payout_reconciliation
+version: "1.0.0"
+config-version: 2
+profile: payout_reconciliation
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests/dbt"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  run_date: "2026-03-20"       # the day being paid
+  fixes_through: "2026-03-20"  # only use fixes saved on or before this day
+  pay: false                   # true only for the 5 PM run, which is allowed to release money
+
+models:
+  payout_reconciliation:
+    +materialized: table
+    staging:
+      +materialized: view
+
+seeds:
+  payout_reconciliation:
+    bank_deposits:
+      +column_types: {file_date: date, amount: "decimal(12, 2)"}
+    agent_codes:
+      +column_types: {saved_on: date}
+    confirmed_amounts:
+      +column_types: {file_date: date, amount: "decimal(12, 2)", saved_on: date}
+    commission_columns:
+      +column_types: {first_file_date: date, saved_on: date}
