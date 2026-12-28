@@ -8,7 +8,7 @@ Four insurance carriers send a file every weekday. One sends CSV, one Excel, one
 
 [![Interactive simulation showing four carrier files flowing into one commission table and then agent payouts](simulation.jpg)](https://jacksonkamins.com/work/payouts/#simulation)
 
-All carriers, agents, policies and dollar amounts are invented. None of the code, file layouts or rules come from anywhere I’ve worked.
+This recreates one part of the payout work I did at Eterna. All carriers, agents, policies and amounts are invented, and none of Eterna’s code or data is here.
 
 ## What happened on Friday, March 13?
 
