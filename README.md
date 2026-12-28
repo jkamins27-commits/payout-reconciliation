@@ -1,15 +1,14 @@
-# Payout reconciliation
+# payout-reconciliation
 
-Four insurance carriers send a commission file every weekday, each in its own format.
-This project turns them into one correct payout per agent by 5 PM. A carrier whose file
-fails a check is held, and the others still pay.
+Four insurance carriers each send a commission file every weekday. One is a CSV, one is Excel, one is XML and one, unfortunately, is a PDF. This reads all four and figures out what each agent should get paid by 5 PM. If one carrier's file is broken, that carrier waits and everybody else still gets paid.
 
-**Every carrier, agent, policy and amount here is invented.** No code, file layout or rule
-comes from a past employer.
+It's all made up: the carriers, agents, policies and dollar amounts. None of the code, file layouts or rules come from anywhere I've worked.
 
-## Run it
+If you'd rather click around than read SQL, there's a version of one bad day here: https://jacksonkamins.com/work/payouts/
 
-You need Python 3.11 to 3.13. There is no server, account or password.
+## running it
+
+Needs Python 3.11 to 3.13. No database to set up.
 
 ```sh
 python3 -m venv .venv
@@ -18,59 +17,34 @@ pip install -r requirements.txt
 python run.py
 ```
 
-`python run.py` pays all ten days from the start, prints each payout, and writes
-`results/runs.json`. Running it again gives the same answer.
+That goes through ten days of files, prints who got paid and saves the details in `results/runs.json`.
 
-## How it works
+`python -m pytest` runs the tests. `python run.py check stg_quillback` checks just one model, which is faster if you're only messing with that one.
 
-| Step | Table | One row is |
-| --- | --- | --- |
-| 1 | `raw_` (one per carrier) | One line of a file, exactly as sent |
-| 2 | `stg_` (one per carrier) | One payment line, with clean names, dates and numbers |
-| 3 | `int_commissions` | One payment, from any carrier |
-| 4 | `int_clawbacks` | One clawback, split between the agent and a dispute |
-| 5 | `carrier_checks` | One check for one carrier on one day |
-| 6 | `releases` | One carrier's file for one day, and the day it was allowed to pay |
-| 7 | `payout_lines`, `payouts` | One released payment, then one agent on one day |
+## where things are
 
-Each day runs twice. The first run uses only the fixes saved before that day, which shows
-what broke. The second is the 5 PM run. It adds that day's fixes and releases the money.
+- `data/files/` has the carrier files, one folder per day (`pipeline/make_files.py` makes them)
+- `models/staging/` cleans up each carrier's mess separately
+- `models/payouts/` is everything after that. Start with `int_commissions.sql`, then `carrier_checks.sql`
+- `seeds/` is agents, policies, bank deposits and any fixes
 
-## Decisions
+Each day runs twice, once in the morning to see what broke and again at 5 with that day's fixes in.
 
-- **Carrier checks are rows, not dbt tests.** A failed dbt test stops every table after it,
-  which would hold all four carriers because of one bad file. dbt tests are kept for
-  mistakes in this project's own code, where stopping everything is right.
-- **Matching the bank is not enough.** Money can go to the wrong agent and still add up. So
-  every payment is also matched to the agent who sold the policy.
-- **A clawback stops at what the policy paid.** The agent returns no more than they still
-  hold from it, and the rest is disputed with the carrier.
-- **Fixes are data.** New agent codes, confirmed amounts and renamed columns are rows in
-  `seeds/` with the date they were saved. Nobody edits a carrier's file.
-- **Payouts already sent never change.** A file fixed late pays on the later day, once.
+**March 13 is the one to look at.** One carrier renamed a column. Another has "360? chk w/ Deb" where a dollar amount should be. There's a new agent code for "CHEN M" and two agents that could be. And a carrier takes back $310 on a policy that only ever paid $240. There are also two payments that look like a duplicate and aren't.
 
-## The planted problems
+## why it works this way
 
-| Day | Carrier | Problem |
-| --- | --- | --- |
-| March 13 | Northcove Life (CSV) | The commission column is renamed, next to a new premium column |
-| March 13 | Tidewell Mutual (XLSX) | "360? chk w/ Deb" typed where a number goes |
-| March 13 | Quillback Insurance (XML) | An agent code nobody has seen, with a name that fits two people |
-| March 13 | Saltmarsh Life (PDF) | $310 taken back on a policy that paid $240 |
-| March 13 | Saltmarsh Life (PDF) | Two real payments that look like a duplicate |
-| Every day | Saltmarsh Life (PDF) | Balances, subtotals and birth years mixed in with the payments |
-| March 18 | Quillback Insurance (XML) | A second code for an agent who already has one |
+Matching the bank isn't enough. You can pay the wrong agent and the total still comes out right, so every payment also gets checked against whoever sold the policy.
 
-## Tests
+The carrier checks are rows in a table, not dbt tests. When a dbt test fails it stops everything downstream, so one bad file would hold up all four carriers. I kept dbt tests for catching my own mistakes.
 
-```sh
-python run.py check stg_quillback    # one model against worked examples
-python -m pytest                     # files, loaders and the whole pipeline
-```
+Clawbacks are the fiddly part (`int_clawbacks.sql`). An agent only gives back what they were actually paid on that policy. Anything past that gets disputed with the carrier.
 
-## Limits
+Nobody edits a carrier's file. Fixes go in `seeds/` with the date they were made. If one comes in late, the money goes out late, and payouts that already went out don't change.
 
-- An amount an agent owes is recorded. Collecting it happens outside this project.
-- Money a carrier returns after a dispute would be read as a new payment to the agent.
-- A policy belongs to one agent for its whole life.
-- The files are small enough to check by hand. This does not show performance at scale.
+## what it doesn't do
+
+- policies can't move from one agent to another
+- if a carrier pays back a dispute, it looks like a brand new payment to the agent
+- it keeps track of what agents owe but doesn't collect it
+- the files are tiny, so it says nothing about speed
