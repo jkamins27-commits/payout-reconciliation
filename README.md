@@ -1,12 +1,47 @@
-# payout-reconciliation
+# Multi-Carrier Commission Reconciliation
 
-Four insurance carriers each send a commission file every weekday. One is a CSV, one is Excel, one is XML and one, unfortunately, is a PDF. This reads all four and figures out what each agent should get paid by 5 PM. If one carrier's file is broken, that carrier waits and everybody else still gets paid.
+**The bank total matches. Did the right people get paid?**
 
-It's all made up: the carriers, agents, policies and dollar amounts. None of the code, file layouts or rules come from anywhere I've worked.
+Four insurance carriers send a file every weekday. One sends CSV, one Excel, one XML and one, unfortunately, a PDF. This pipeline works out what each agent should get paid by 5 PM. A broken file holds up just that carrier.
 
-If you'd rather click around than read SQL, there's a version of one bad day here: https://jacksonkamins.com/work/payouts/
+[Try the six fixes yourself](https://jacksonkamins.com/work/payouts/#simulation) · [Read the case study](https://jacksonkamins.com/work/payouts/write-up/) · [Explore the SQL](https://jacksonkamins.com/work/payouts/sql/)
 
-## running it
+[![Interactive simulation showing four carrier files flowing into one commission table and then agent payouts](simulation.jpg)](https://jacksonkamins.com/work/payouts/#simulation)
+
+All carriers, agents, policies and dollar amounts are invented. None of the code, file layouts or rules come from anywhere I’ve worked.
+
+## What happened on Friday, March 13?
+
+Three files were on hold in the morning. By 5 PM the team had resolved all three. The surprise was in the fourth file.
+
+Saltmarsh took back $310 on a policy that had only paid $240. The pipeline capped the agent’s clawback at $240 and flagged the other $70 for dispute. That’s why the agents received $70 more than the bank deposits.
+
+| Agent | Paid at 5 PM |
+| --- | ---: |
+| Ann Park | $1,634.00 |
+| Luis Ortega | $940.00 |
+| Maya Chen | $1,969.30 |
+| **Total** | **$4,543.30** |
+
+**$4,473.30 deposited + $70.00 disputed = $4,543.30 paid.** [See the full run](results/runs.json) or [check the payout tests](tests/pipeline/test_payouts.py).
+
+## How it works
+
+```mermaid
+flowchart TD
+    A["CSV · Excel · XML · PDF"] --> B["Python loaders → DuckDB"]
+    B --> C["dbt staging per carrier"]
+    D["Dated corrections"] --> C
+    C --> E["Normalize commissions and cap clawbacks"]
+    E --> F{"All checks pass for this file?"}
+    G["Policy owners and bank deposits"] --> F
+    F -->|Yes| H["Release once at 5 PM"]
+    F -->|No| I["Hold this carrier and report the reason"]
+    I --> D
+    H --> J["Agent payouts and daily JSON report"]
+```
+
+## Run it locally
 
 Needs Python 3.11 to 3.13. No database to set up.
 
@@ -21,7 +56,7 @@ That goes through ten days of files, prints who got paid and saves the details i
 
 `python -m pytest` runs the tests. `python run.py check stg_quillback` checks just one model, which is faster if you're only messing with that one.
 
-## where things are
+## Where to start
 
 - `data/files/` has the carrier files, one folder per day (`pipeline/make_files.py` makes them)
 - `models/staging/` cleans up each carrier's mess separately
@@ -30,9 +65,9 @@ That goes through ten days of files, prints who got paid and saves the details i
 
 Each day runs twice, once in the morning to see what broke and again at 5 with that day's fixes in.
 
-**March 13 is the one to look at.** One carrier renamed a column. Another has "360? chk w/ Deb" where a dollar amount should be. There's a new agent code for "CHEN M" and two agents that could be. And a carrier takes back $310 on a policy that only ever paid $240. There are also two payments that look like a duplicate and aren't.
+**March 13 is the one to look at.** One carrier renamed a column. Another has "360? chk w/ Deb" where a dollar amount should be. There's a new agent code for "CHEN M" and two agents that could be. There are also two payments that look like a duplicate and aren't.
 
-## why it works this way
+## Why it works this way
 
 Matching the bank isn't enough. You can pay the wrong agent and the total still comes out right, so every payment also gets checked against whoever sold the policy.
 
@@ -42,7 +77,7 @@ Clawbacks are the fiddly part (`int_clawbacks.sql`). An agent only gives back wh
 
 Nobody edits a carrier's file. Fixes go in `seeds/` with the date they were made. If one comes in late, the money goes out late, and payouts that already went out don't change.
 
-## what it doesn't do
+## Limitations
 
 - policies can't move from one agent to another
 - if a carrier pays back a dispute, it looks like a brand new payment to the agent
